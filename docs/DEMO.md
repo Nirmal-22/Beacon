@@ -12,7 +12,7 @@ Phone A = yours, Phone B = a friend's. Both onboarded, radar on, side by side.
 | 0:35 | B: tap to join → both chat in the room | Presence line: "2 here — A, B"; typing indicator flickers |
 | 0:42 | B: leave room; A: leave room | Room vanishes everywhere — messages purged (ephemerality) |
 | 0:48 | B: Help tab → + → 🔌 "USB-C charger?" (10 min) | A gets "🔌 B needs help nearby"; feed shows countdown |
-| 0:54 | A: "I can help" → sends a message | Direct chat opens instantly — the two pillars in one minute |
+| 0:54 | A: "I can help" → sends a message. B: "Open chat" on the request | Both land in the request's shared helper chat, no icebreaker needed — the two pillars in one minute |
 
 Optional beats if time allows: anonymous mode toggle (name becomes "Anon Fox 🦊" live on the other phone), notification Stop button, radar-off invisibility.
 
