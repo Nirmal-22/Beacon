@@ -36,6 +36,8 @@ class ChatRepository(
     /** Resolves group-room recipients (RoomRegistry-backed in production). */
     private val groupTargets: (roomCode: String) -> List<String> = { emptyList() },
     private val isBlocked: (sessionId: String) -> Boolean = { false },
+    /** Icebreaker and room-membership check (InboxPolicy in production). */
+    private val accepts: (roomCode: String, senderId: String) -> Boolean = { _, _ -> true },
 ) {
 
     /** Room the user is currently looking at — its messages never alert. */
@@ -93,6 +95,8 @@ class ChatRepository(
     private suspend fun onChatMessage(endpointId: String, envelope: BeaconEnvelope) {
         val roomCode = envelope.roomCode ?: return
         val text = envelope.body ?: return
+        // No ACK either: the sender's message stays "sent", not "delivered".
+        if (!accepts(roomCode, envelope.senderId)) return
         dao.insert(
             MessageEntity(
                 msgId = envelope.msgId,

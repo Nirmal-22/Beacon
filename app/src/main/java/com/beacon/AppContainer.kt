@@ -12,6 +12,7 @@ import com.beacon.data.ThanksLedger
 import com.beacon.data.db.BeaconDatabase
 import com.beacon.domain.DmGate
 import com.beacon.domain.HelpBoard
+import com.beacon.domain.InboxPolicy
 import com.beacon.domain.IntentBoard
 import com.beacon.domain.LocationBoard
 import com.beacon.domain.PeerJournal
@@ -50,6 +51,8 @@ class AppContainer(appContext: Context) {
     val dmGate = DmGate()
 
     val helpBoard = HelpBoard(identityRepository)
+
+    private val inboxPolicy = InboxPolicy(identityRepository, dmGate, roomRegistry, helpBoard)
 
     val blockList = BlockList(appContext)
 
@@ -99,6 +102,7 @@ class AppContainer(appContext: Context) {
         alerts = messagesNotifier,
         groupTargets = { roomCode -> roomRegistry.targetsFor(roomCode) },
         isBlocked = blockList::isBlocked,
+        accepts = inboxPolicy::accepts,
     )
 
     /** Chats requested from outside the UI (notification taps). */

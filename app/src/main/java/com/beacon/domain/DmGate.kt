@@ -3,6 +3,7 @@ package com.beacon.domain
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 
 /**
  * The icebreaker gate: free 1:1 chat unlocks only after one side's tap is
@@ -51,6 +52,6 @@ class DmGate {
     fun unlock(peerId: String) = set(peerId, Entry(State.UNLOCKED))
 
     private fun set(peerId: String, entry: Entry) {
-        _entries.value = _entries.value + (peerId to entry)
+        _entries.update { it + (peerId to entry) }
     }
 }
