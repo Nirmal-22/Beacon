@@ -34,7 +34,7 @@ Nearby Connections does not work on emulators — it needs real Bluetooth/Wi-Fi 
 **Checkpoint B — M2 1:1 chat** ✅ verified 2026-07-05
 1. From Checkpoint A, tap the peer on either phone.
 2. Exchange messages both ways — delivery should feel instant; sender sees a local echo immediately.
-3. Kill and relaunch the app: the conversation history must survive (Room DB), and the peer reconnects automatically.
+3. Kill and relaunch the app on one phone: the peer reconnects automatically, and the old conversation is still readable under *Recent chats* (Room DB). The relaunched phone has a new session id, so tapping the peer starts a new thread behind the icebreaker; the old thread does not continue.
 4. Duplicate check: toggling Bluetooth off/on mid-chat may resend payloads — messages must not duplicate (idempotent msgId).
 
 > Note: since M5, fresh DMs start behind the icebreaker gate — send/accept an
@@ -56,7 +56,7 @@ Nearby Connections does not work on emulators — it needs real Bluetooth/Wi-Fi 
 
 **Checkpoint F — M6 help nearby**
 1. B posts 🔌 "USB-C charger?" with a 10-min TTL → A gets a notification and sees it in the Help tab with a countdown.
-2. A taps "I can help" → DM opens directly (no icebreaker needed), B can reply.
+2. A taps "I can help" → the request's shared helper chat opens (no icebreaker needed). B taps "Open chat" on the request → both can chat there. For a 1:1 chat, A taps ⋮ → "Message privately" and sends a message → it arrives on B and B can reply, without B accepting first.
 3. B cancels a post → it vanishes from A. Wait past TTL → posts expire on their own.
 4. Turn radar off on B after posting, walk out of range: post should disappear from A only after expiry (no live revocation — known v1 limit).
 

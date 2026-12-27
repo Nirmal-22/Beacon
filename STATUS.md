@@ -9,20 +9,16 @@ Last updated: 2026-12-27. Update this file with every change.
 - The icebreaker and room membership are enforced on the receiving phone, not just in the UI.
 - Block screen and docs say a block lasts until the other person restarts the app.
 - Last step of the demo script matches the shared helper chat.
+- Checkpoints B and F in the development guide match how the app behaves.
 - 73 unit tests pass.
 
 ## Pending
-- Review and merge of branch `fix/room-names-purge-icebreaker` (not pushed).
-- Two-phone checkpoints C–H in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md); only M1 and M2 are recorded as verified.
-- Checkpoint F step 2 in the same guide still says "I can help" opens a direct chat; it opens the shared helper chat.
-- A 1:1 chat starts a new thread after either person restarts the app, so Checkpoint B step 3 needs rewording.
+- Two-phone checkpoints C–H in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), including the fixes above; only M1 and M2 are recorded as verified. To be done later by the project owner.
+- Demo video. To be done later by the project owner.
+- Release prep: version still `0.2.0-m2`, no release signing, no CI. To be done later by the project owner.
 - Unit tests for `NearbyManager` and `MeshRouter`.
-- Demo video.
-- Release prep: version still `0.2.0-m2`, no release signing, no CI.
 - Deferred: QR contacts, Event Companion.
 
 ## Next
-1. Review the branch, then merge it to `main`.
-2. Run checkpoints C–H on two phones, including the three fixes above, and fix what comes up.
-3. Correct the two outdated checkpoints and bump the version.
-4. Record the demo video.
+1. Add unit tests for `MeshRouter`, then `NearbyManager`.
+2. Fix whatever the two-phone checkpoints turn up.
