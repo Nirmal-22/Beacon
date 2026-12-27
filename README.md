@@ -80,7 +80,7 @@ Scope discipline is a feature.
 - **Both pillars built**: Temporary Rooms (create/join by name, presence, dies-when-empty) and Need Help Nearby (10–30 min TTL requests, live feed, respond → chat).
 - Intent broadcast (☕🎮💼🤝📚) with match surfacing + icebreaker-gated DMs.
 - Ephemeral by default: per-session identity, 24 h message expiry, instant purge on room death, anonymous mode.
-- Chat UX: delivered/read ticks (✓ / ✓✓ / blue ✓✓), typing indicator, unread badges, per-chat notifications, sonar ping on new peers, block & report.
+- Chat UX: delivered/read ticks (✓ / ✓✓ / blue ✓✓), typing indicator, unread badges, per-chat notifications, sonar ping on new peers, block & report (a block lasts until the other person restarts the app).
 - **Opt-in map** (OpenStreetMap): appear as a pin only while you choose to; positions travel over the mesh, never a server. Off by default, resets every session.
 - 50+ JVM unit tests over the pure-Kotlin core (protocol, room registry, gate, help board, ephemerality).
 

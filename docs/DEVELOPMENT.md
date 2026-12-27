@@ -63,6 +63,7 @@ Nearby Connections does not work on emulators — it needs real Bluetooth/Wi-Fi 
 **Checkpoint G — M7 safety**
 1. A blocks B from the chat menu → B vanishes from A's People list; B's messages/icebreakers/help posts stop arriving.
 2. Home menu → "Unblock all" restores visibility (B may need to reconnect).
+3. A blocks B again, then B force-stops and reopens Beacon → B is visible to A again. Expected: a block lasts until the other person restarts the app, because session ids rotate on every launch.
 
 **Checkpoint H — opt-in map**
 1. Map tab needs no permission to *view*. B flips "Show me on the map" → grants location → B's pin appears on A's map within ~15 s (needs internet for map tiles; GPS works best outdoors).

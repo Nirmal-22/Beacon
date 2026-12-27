@@ -122,7 +122,9 @@ fun ChatScreen(
             title = { Text("Block $title?") },
             text = {
                 Text(
-                    "They disappear from your lists and can't message you. " +
+                    "They disappear from your lists and can't message you " +
+                        "until they restart Beacon. Restarting gives them a new " +
+                        "identity, so you'd need to block them again. " +
                         "Blocking also reports them on this device."
                 )
             },

@@ -44,7 +44,7 @@ Each milestone is a **complete, testable-with-2-devices** slice. Ship, demo, the
 
 ## M7 — Polish & showcase
 - [x] Clean empty states ("no one nearby yet").
-- [x] Block / report.
+- [x] Block / report (a block lasts until the other person restarts the app).
 - [~] QR save-contact: deferred — session ids rotate every run, so a saved contact could never be re-found without stable identity (needs keypairs; out of v1 scope).
 - [x] Compose UI polish, transitions, dark mode.
 - [ ] 60-second demo video with 2 devices — script in [DEMO.md](DEMO.md).

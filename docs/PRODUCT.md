@@ -90,6 +90,6 @@ Two pillars, one clear pitch.
 ## Trust & safety (baseline)
 
 - Ephemeral identities (display name only; no mandatory profile).
-- Block / report on any user.
+- Block / report on any user. A block lasts until the other person restarts the app (identities are per-session).
 - Icebreaker-before-chat gate reduces unsolicited messages.
 - Chats expire (default 24 h) unless both users save the connection (optional QR exchange to become permanent contacts).
