@@ -62,6 +62,19 @@ class EphemeralityManagerTest {
     }
 
     @Test
+    fun `room messages left by a killed app are purged on start, dms stay`() = runTest {
+        // Rows from the previous process; the new one has joined no rooms.
+        dao.insert(oldMessage("dm-msg", 1))
+        dao.insert(oldMessage("room-msg", 1).copy(roomCode = "cafe"))
+        val repo = ChatRepository(dao, transport, identity, backgroundScope)
+
+        EphemeralityManager(repo, rooms, backgroundScope, now = { 0 })
+        testScheduler.runCurrent()
+
+        assertEquals(setOf("dm-msg"), dao.rows.keys)
+    }
+
+    @Test
     fun `dm chats are not purged by room changes`() = runTest {
         val repo = ChatRepository(dao, transport, identity, backgroundScope)
         EphemeralityManager(repo, rooms, backgroundScope, now = { 0 })

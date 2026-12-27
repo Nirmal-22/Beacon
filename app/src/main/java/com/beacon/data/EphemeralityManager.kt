@@ -12,7 +12,9 @@ import kotlinx.coroutines.launch
  * Enforces "ephemeral by default":
  *  - chat history older than [retentionMs] is swept on start and periodically;
  *  - when a group room dies (drops out of the registry — last member gone),
- *    its messages and unread state are purged immediately.
+ *    its messages and unread state are purged immediately;
+ *  - on start, group messages left by a killed process are purged: room
+ *    membership lives in memory, so none of those rooms are joined any more.
  *
  * Session identity is already ephemeral (new sessionId every process), so
  * this class completes the story for stored data.
@@ -30,6 +32,7 @@ class EphemeralityManager(
 
     init {
         scope.launch {
+            chat.deleteAllGroupRooms()
             while (true) {
                 chat.sweepOlderThan(now() - retentionMs)
                 delay(sweepIntervalMs)

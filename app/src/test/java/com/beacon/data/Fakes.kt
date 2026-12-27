@@ -42,6 +42,11 @@ class FakeDao : MessageDao {
         state.value = rows.values.toList()
     }
 
+    override suspend fun deleteAllGroupRooms() {
+        rows.values.removeIf { !it.roomCode.startsWith("dm:") }
+        state.value = rows.values.toList()
+    }
+
     override suspend fun deleteOlderThan(cutoff: Long) {
         rows.values.removeIf { it.timestamp < cutoff }
         state.value = rows.values.toList()

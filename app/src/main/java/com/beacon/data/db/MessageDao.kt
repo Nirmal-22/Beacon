@@ -29,6 +29,10 @@ interface MessageDao {
     @Query("DELETE FROM messages WHERE roomCode = :roomCode")
     suspend fun deleteRoom(roomCode: String)
 
+    /** Everything except 1:1 chats. */
+    @Query("DELETE FROM messages WHERE roomCode NOT LIKE 'dm:%'")
+    suspend fun deleteAllGroupRooms()
+
     /** M4 expiry sweep: drop anything older than the cutoff. */
     @Query("DELETE FROM messages WHERE timestamp < :cutoff")
     suspend fun deleteOlderThan(cutoff: Long)
