@@ -28,6 +28,21 @@ class RoomRegistryTest {
     }
 
     @Test
+    fun `non-Latin and emoji names make real, distinct rooms`() {
+        val names = listOf("पुस्तकालय", "图书馆", "مكتبة", "☕", "🎤", "❤️", "✈️")
+        names.forEach { assertTrue("could not join $it", registry.join(it)) }
+        assertEquals(names.toSet(), registry.rooms.value.values.map { it.name }.toSet())
+    }
+
+    @Test
+    fun `same name typed differently still meets in one room`() {
+        // Composed vs. decomposed é, and emoji with vs. without its style selector.
+        assertEquals(RoomRegistry.codeFor("Caf\u00E9"), RoomRegistry.codeFor("cafe\u0301"))
+        assertEquals(RoomRegistry.codeFor("\u2615"), RoomRegistry.codeFor(" \u2615\uFE0F "))
+        assertEquals("cafe", RoomRegistry.codeFor("\u2615\uFE0F Cafe"))
+    }
+
+    @Test
     fun `joining creates the room with me as its only member`() {
         assertTrue(registry.join("Starbucks Indiranagar"))
         val room = registry.rooms.value.getValue("starbucks-indiranagar")

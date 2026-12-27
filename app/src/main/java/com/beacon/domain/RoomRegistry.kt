@@ -6,6 +6,7 @@ import com.beacon.nearby.protocol.RoomsAnnouncePayload
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import java.text.Normalizer
 import java.util.Locale
 
 /**
@@ -108,11 +109,24 @@ class RoomRegistry(private val identity: Identity) {
         /**
          * Rooms are joined by human name; the code is its slug so "Library –
          * Silent Floor" and "library silent floor" land in the same room.
+         * Letters and digits of every script count. A name with none at all
+         * ("☕") uses its symbols as the code, so it still gets its own room.
          */
-        fun codeFor(nameOrCode: String): String =
-            nameOrCode.trim().lowercase(Locale.ROOT)
-                .replace(Regex("[^a-z0-9]+"), "-")
-                .trim('-')
-                .take(48)
+        fun codeFor(nameOrCode: String): String {
+            val name = Normalizer.normalize(nameOrCode, Normalizer.Form.NFC)
+                .lowercase(Locale.ROOT)
+                .replace(INVISIBLE, "")
+                .trim()
+            val slug = name.replace(SEPARATORS, "-").trim('-')
+            return slug.ifEmpty { name.replace(WHITESPACE, "-") }.take(48)
+        }
+
+        /** Joiners and emoji style selectors: same-looking names may differ in them. */
+        private val INVISIBLE = Regex("[\\u200B-\\u200D\\uFE0E\\uFE0F]")
+
+        /** Anything but letters, digits and the vowel signs scripts like Hindi need. */
+        private val SEPARATORS = Regex("[^\\p{L}\\p{M}\\p{N}]+")
+
+        private val WHITESPACE = Regex("\\s+")
     }
 }
